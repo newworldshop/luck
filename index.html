@@ -39,6 +39,8 @@ button:hover {background:#004099;}
 <script>
 const apiURL = "https://script.google.com/macros/s/AKfycbyTljGKkrs5A-Lu-uCeGlBGOoT23TFHoVlw6y9rcdon8Y-5A0AVMo6SkTv4_dK_L7Y/exec";
 
+const apiURL = "ضع هنا رابط Web App النهائي";
+
 function submitForm() {
     const name = document.getElementById("name").value.trim();
     const phone = document.getElementById("phone").value.trim();
@@ -50,13 +52,10 @@ function submitForm() {
         return;
     }
 
-    // تحديد نوع التسجيل
-    const type = prize ? "winner" : "entry";
-
     fetch(apiURL, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ name, phone, product, prize, type })
+        body: JSON.stringify({ name, phone, product, prize })
     })
     .then(res => res.text())
     .then(() => {
@@ -67,6 +66,8 @@ function submitForm() {
         document.getElementById("prize").value = "";
     });
 }
+
+
 </script>
 
 </body>
