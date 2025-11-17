@@ -64,7 +64,8 @@
 </div>
 
 <script>
-const apiURL = "https://script.google.com/macros/s/AKfycbxxlUNxsmX-ZvU8L0DIfWOaN2u7p8SbQfECmU6N4LbTIhL-fZflOpqBqdu17e0Bqfc/exec";
+
+const apiURL = "https://script.google.com/macros/s/AKfycbxetRayEPizw4bCzek5gQtyCdll89my-r6pFPRU7ypN2lmN_o80eWtBaBHihfJVIZY/exec";
 
 function submitForm() {
     const name = document.getElementById("name").value.trim();
@@ -78,18 +79,17 @@ function submitForm() {
 
     fetch(apiURL, {
         method: "POST",
+        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, phone, product }),
     })
     .then(res => res.text())
     .then(() => {
-        alert("تم تسجيل مشاركتك بنجاح! شكراً لك 🌟");
-
+        alert("تم تسجيل مشاركتك بنجاح! 🌟");
         document.getElementById("name").value = "";
         document.getElementById("phone").value = "";
         document.getElementById("product").value = "";
     });
 }
 </script>
-
 </body>
 </html>
